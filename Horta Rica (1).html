@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horta Rica</title>
+<style>
+:root{--bg:#f4f1e8;--cd:#fff;--tx:#23301f;--mu:#6b7a63;--ac:#3f9b4a;--a2:#e6f3e2;--bd:#dfe6d6;--gd:#c98a10;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151b14;--cd:#1f2a1d;--tx:#e8f0e3;--mu:#9bab93;--ac:#5cbf68;--a2:#243322;--bd:#32432f;--gd:#f0b94a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151b14;--cd:#1f2a1d;--tx:#e8f0e3;--mu:#9bab93;--ac:#5cbf68;--a2:#243322;--bd:#32432f;--gd:#f0b94a;color-scheme:dark}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--bd)}
+#top .m{font-size:20px}#top .w{color:var(--mu);font-size:14px}
+#main{padding:12px 14px;max-width:560px;margin:0 auto}
+h2{margin:6px 0 10px;font-size:20px}h3{margin:16px 0 6px;font-size:15px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.mu{color:var(--mu);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:600}
+.btn.dis,.btn:disabled{background:var(--bd);color:var(--mu)}
+.row{display:flex;gap:8px;margin:10px 0}.row .btn{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--cd);border:2px solid var(--bd);border-radius:20px;padding:6px 12px}
+.chip.on{border-color:var(--ac);background:var(--a2)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.plot{background:linear-gradient(var(--sk1,#bfe3f5),var(--sk2,#e3f1cf) 60%,#7a5230 60%,#4f321b);border:2px solid #3e2a17;border-radius:16px;min-height:150px;padding:0 0 8px;overflow:hidden;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}.plot svg{width:100%;height:104px;display:block}.plot .lbl,.plot .tm{font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000c}.plot .bar{width:calc(100% - 24px);background:#0006;margin:2px 12px 0}.sw{transform-origin:50% 88%;animation:sw 3.2s ease-in-out infinite}@keyframes sw{50%{transform:rotate(2.5deg)}}@media (prefers-reduced-motion:reduce){.sw{animation:none}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plot{--sk1:#2b4257;--sk2:#34503a}}:root[data-theme="dark"] .plot{--sk1:#2b4257;--sk2:#34503a}
+.plot.rd{border-color:#f2c14e;box-shadow:0 0 14px #f2c14e99}
+.big{font-size:38px;line-height:1.1}
+.bar{width:100%;height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0;display:flex;align-items:center;gap:10px}
+.card .i{font-size:28px}.card .g{flex:1;min-width:0}.card b{display:block}
+.card .btn{padding:8px 11px;font-size:14px}
+.up{color:#2a9d3a}.dn{color:#d04a4a}
+.pass{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.day{background:var(--cd);border:2px solid var(--bd);border-radius:10px;padding:6px 2px;text-align:center;font-size:12px;min-height:58px}
+.day.av{border-color:var(--gd);background:var(--a2)}.day.ok{opacity:.5}
+.day b{display:block;font-size:11px;color:var(--mu)}
+.lb{display:flex;gap:10px;padding:9px 10px;border-bottom:1px solid var(--bd)}
+.lb.me{background:var(--a2);border-radius:10px;font-weight:700}
+.lb .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs{display:flex;gap:6px}.tabs .chip{flex:1;font-size:14px}
+input{font:inherit;width:100%;box-sizing:border-box;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx)}
+#nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);background:var(--cd);border-top:1px solid var(--bd);padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px));z-index:12}
+#nav button{background:none;border:0;font-size:10px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:1px}
+#nav button span{font-size:22px;position:relative}
+#nav button.on{color:var(--ac);font-weight:700}
+#nav u{position:absolute;right:-4px;top:0;width:9px;height:9px;border-radius:50%;background:#e5533d}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;max-width:90%;text-align:center}
+#toast.on{opacity:.95}
+.plot{position:relative;box-shadow:inset 0 -16px 22px #0005}
+.plot::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:14px}
+:root[data-wx="chuva"] .plot{--sk1:#7f93a6;--sk2:#a9bfb0}
+:root[data-wx="chuva"] .plot::after{background:repeating-linear-gradient(105deg,#0000 0 7px,#d6ecffaa 7px 8px);animation:rn .45s linear infinite}
+:root[data-wx="seca"] .plot{--sk1:#f4a640;--sk2:#f6d98b}
+:root[data-wx="seca"] .plot::after{background:radial-gradient(circle at 85% 0,#fff6c455,#0000 55%)}
+@keyframes rn{to{background-position:-12px 26px}}
+.cl{animation:cd 7s ease-in-out infinite}@keyframes cd{50%{transform:translateX(8px)}}
+:root[data-gfx="baixo"] .plot::after,:root[data-gfx="baixo"] .cl,:root[data-gfx="baixo"] .sw{animation:none;background:none}
+:root[data-gfx="baixo"] .plot{box-shadow:none}
+#set{display:none;position:fixed;inset:0;background:#000b;z-index:30;overflow:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
+#set .sheet{max-width:520px;margin:0 auto;background:var(--bg);border-radius:16px;padding:14px}
+</style></head><body>
+<div id="top"></div><div id="main"></div><nav id="nav"></nav><div id="set"></div><input type="file" accept="image/*" id="ph" hidden><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),KEY="hortarica_v1",f=n=>Math.round(n).toLocaleString("pt-BR");
+const CROPS=[
+{id:"alface",n:"Alface",e:"🥬",cost:8,base:14,t:15},
+{id:"cenoura",n:"Cenoura",e:"🥕",cost:20,base:36,t:30},
+{id:"tomate",n:"Tomate",e:"🍅",cost:50,base:92,t:60},
+{id:"milho",n:"Milho",e:"🌽",cost:120,base:230,t:120},
+{id:"morango",n:"Morango",e:"🍓",cost:300,base:600,t:240},
+{id:"abobora",n:"Abóbora",e:"🎃",cost:800,base:1650,t:480}];
+const UP=[
+{id:"adubo",e:"🧪",n:"Adubo turbo",d:"Plantas crescem 10% mais rápido por nível",max:10,cost:l=>Math.round(100*Math.pow(1.7,l))},
+{id:"rend",e:"🧺",n:"Cesta grande",d:"Colhe +30% de unidades por nível",max:10,cost:l=>Math.round(150*Math.pow(1.8,l))},
+{id:"colh",e:"🚜",n:"Colheitadeira",d:"Libera o botão Colher tudo",max:1,cost:l=>400}];
+const MS=[
+{id:"plant",k:"plant",t:"Plante 5 sementes",goal:5,rw:{money:40}},
+{id:"harv",k:"harv",t:"Colha 8 plantas",goal:8,rw:{seed:["cenoura",3]}},
+{id:"earn",k:"earn",t:"Ganhe 200 moedas vendendo",goal:200,rw:{money:80}},
+{id:"plant2",k:"plant",t:"Plante 15 sementes",goal:15,rw:{seed:["tomate",3]}}];
+const T=[["horta","🌱","Horta"],["mercado","🛒","Mercado"],["loja","⚡","Evolução"],["missoes","🎯","Missões"],["passe","🎁","Passe"],["placar","🏆","Placar"]];
+const cr=id=>CROPS.find(c=>c.id===id);
+function today(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function weekId(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function midnight(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()}
+function def(){return{name:"Fazendeiro"+Math.floor(100+Math.random()*900),money:40,seeds:{alface:4},inv:{},plots:[null,null,null,null],up:{adubo:0,rend:0,colh:0},st:{wk:weekId(),wkP:0,wkE:0},day:{d:today(),p:{plant:0,harv:0,earn:0},c:[]},pass:{start:midnight(),c:[]},sel:"alface",pp:0,ppAll:0,rb:0,run:0,sk:{},tp:0,rk:[],irr:0,av:"🧑‍🌾",set:{sfx:70,amb:50,gfx:"alto",theme:"auto"}}}
+let arm=false,S,tab="horta",bt="p",dirty=true,rows=[],col=null,uid=null,unsub=null,mkSlot=0;
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(def(),JSON.parse(r))}catch(e){}
+if(!S)S=def();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}dirty=true;cdirty=true}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)}
+function price(c,off){const i=CROPS.indexOf(c),s=Math.floor(Date.now()/60000)-(off||0),x=Math.sin((s*7+i*13+1)*127.1)*43758.5453;return Math.round(c.base*(0.7+0.8*(x-Math.floor(x))))}
+function ctime(c){return c.t*Math.pow(0.9,S.up.adubo)*gmul()}
+function tm(p){const tot=ctime(cr(p.c))*1000;if(p.prog===undefined){p.prog=Math.min(1,(Date.now()-p.at)/tot);p.last=Date.now()}return{tot,left:Math.ceil(tot*(1-p.prog)/1000),pct:100*p.prog}}
+function ft(s){return s>=60?Math.floor(s/60)+"m"+String(s%60).padStart(2,"0")+"s":s+"s"}
+function ready(p){return tm(p).left===0}
+function units(){const x=1+S.up.rend*0.3,fl=Math.floor(x);return fl+(Math.random()<x-fl?1:0)}
+function plant(i){const p=S.plots[i];if(p)return false;if(!(S.seeds[S.sel]>0)){toast("Sem sementes dessa planta");return false}S.seeds[S.sel]--;S.plots[i]={c:S.sel,at:Date.now(),prog:0,last:Date.now()};S.day.p.plant++;S.st.wkP++;S.tp++;sfx("plant");return true}
+function harvest(i){const p=S.plots[i];if(!p||!ready(p))return 0;const u=units();S.inv[p.c]=(S.inv[p.c]||0)+u;S.day.p.harv+=u;S.plots[i]=null;sfx("harvest",CROPS.indexOf(cr(p.c)));return u}
+function sell(id,n){const c=cr(id),have=S.inv[id]||0;n=Math.min(n,have);if(n<1)return;const g=Math.round(n*price(c)*mult());S.inv[id]-=n;S.money+=g;S.run+=g;S.day.p.earn+=g;S.st.wkE+=g;toast("Vendeu "+n+" por 💰"+f(g));sfx("sell")}
+function giveRw(r){if(r.money)S.money+=r.money;if(r.pp){S.pp+=r.pp;S.ppAll+=r.pp}if(r.seed)S.seeds[r.seed[0]]=(S.seeds[r.seed[0]]||0)+r.seed[1]}
+function rwLab(r){return r.money?"💰"+f(r.money):cr(r.seed[0]).e+" ×"+r.seed[1]}
+function pr(i){if(i%5===0){const c=CROPS[Math.min(5,Math.floor(i/6))];return{seed:[c.id,5+i/5]}}return{money:20+i*8}}
+function passDay(){return Math.min(30,Math.max(1,Math.round((midnight()-S.pass.start)/864e5)+1))}
+function mDone(m){return S.day.p[m.k]>=m.goal}
+function dot(t){if(t==="placar")return RK.some((r,i)=>S.tp>=r.n&&!S.rk.includes(i));if(t==="missoes")return MS.some(m=>mDone(m)&&!S.day.c.includes(m.id));if(t==="passe"){for(let i=1;i<=passDay();i++)if(!S.pass.c.includes(i))return true}return false}
+function stg(p){return p<15?1:p<35?2:p<60?3:4}
+function plantSVG(c,pct,rd){
+const s=rd?5:stg(pct);let o='<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+sky()+'<ellipse cx="50" cy="92" rx="46" ry="12" fill="#5a3a20"/><ellipse cx="50" cy="88" rx="34" ry="8" fill="#6b4626"/><circle cx="28" cy="91" r="1.6" fill="#3e2a17"/><circle cx="68" cy="88" r="1.4" fill="#3e2a17"/>';
+if(!c)return o+'<ellipse cx="50" cy="86" rx="8" ry="3" fill="#3a2514"/></svg>';
+const id=c.id,L={alface:"#6cc04a",cenoura:"#4fae3b",tomate:"#3f9b3a",milho:"#5aa83a",morango:"#4aa83e",abobora:"#3d9a35"}[id],ripe=s===5;
+let h=[0,10,24,36,44,48][s];if(id==="milho")h*=1.3;if(id==="morango"||id==="abobora")h*=.45;
+o+='<g class="sw">';
+if(id==="alface"){const r=[0,6,10,15,19,22][s];o+=`<ellipse cx="${50-r*.55}" cy="82" rx="${r}" ry="${r*.5}" fill="${L}" transform="rotate(-22 ${50-r*.55} 82)"/><ellipse cx="${50+r*.55}" cy="82" rx="${r}" ry="${r*.5}" fill="#5aae3c" transform="rotate(22 ${50+r*.55} 82)"/><ellipse cx="50" cy="78" rx="${r*.8}" ry="${r*.65}" fill="#82d04f"/><ellipse cx="50" cy="76" rx="${r*.45}" ry="${r*.4}" fill="#a8e87a"/>`}
+else{
+o+=`<path d="M50 88 Q49 ${88-h/2} 50 ${88-h}" stroke="#3f8f3a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const n=[0,2,3,5,6,6][s];
+for(let k=0;k<n;k++){const y=86-(k+1)*h/(n+1),d=k%2?1:-1,w=id==="abobora"?11:7;o+=`<ellipse cx="${50+d*w}" cy="${y}" rx="${w}" ry="${w/2}" fill="${L}" transform="rotate(${-d*25} ${50+d*w} ${y})"/>`}
+if(s>=4){
+if(id==="tomate"){const col=ripe?"#e63b2e":"#8bc34a";[[41,78],[59,72],[46,62]].forEach(q=>{o+=`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="${col}"/><circle cx="${q[0]}" cy="${q[1]-5}" r="2" fill="#2f7d32"/><circle cx="${q[0]-2}" cy="${q[1]-2}" r="1.6" fill="#fff6"/>`})}
+if(id==="cenoura")o+=`<path d="M43 87 Q50 79 57 87 Z" fill="${ripe?"#f08a1c":"#f3b36b"}"/>`;
+if(id==="milho")o+=`<ellipse cx="57" cy="54" rx="4.5" ry="10" fill="${ripe?"#f3c623":"#b5d06a"}"/><path d="M52 66 Q50 56 52 52 L57 60 L62 52 Q64 56 62 66Z" fill="#6fb54a"/>`;
+if(id==="morango")[[40,84],[60,83],[50,87]].forEach(q=>{o+=`<circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="${ripe?"#e0243a":"#dfe8a0"}"/><circle cx="${q[0]-1}" cy="${q[1]}" r=".8" fill="#fff8"/><circle cx="${q[0]+1.5}" cy="${q[1]+1.5}" r=".8" fill="#fff8"/>`});
+if(id==="abobora")o+=`<ellipse cx="50" cy="80" rx="17" ry="11" fill="${ripe?"#f08a1c":"#9bc34a"}"/><path d="M42 71 Q38 80 42 89 M50 69 Q47 80 50 91 M58 71 Q62 80 58 89" stroke="#0003" fill="none"/><rect x="48" y="66" width="4" height="6" rx="1" fill="#6a4a1f"/>`;
+}}
+return o+'</g></svg>'}
+const SK=[
+{id:"g1",b:"🌿 Crescimento",e:"💧",n:"Raízes fortes",d:"Plantas crescem 10% mais rápido",c:1},
+{id:"g2",e:"🌧️",n:"Chuva amiga",d:"Mais 10% de velocidade de crescimento",c:3,r:"g1"},
+{id:"g3",e:"🏡",n:"Estufa",d:"Mais 15% de velocidade de crescimento",c:8,r:"g2"},
+{id:"p1",b:"💰 Lucro",e:"🤝",n:"Negociador",d:"+15% no preço de venda",c:1},
+{id:"p2",e:"🏪",n:"Feira própria",d:"+25% no preço de venda",c:4,r:"p1"},
+{id:"p3",e:"🚢",n:"Exportação",d:"+40% no preço de venda",c:10,r:"p2"},
+{id:"a1",b:"🤖 Automação",e:"🧑‍🌾",n:"Mãos extras",d:"+2 canteiros agora e em todo renascimento",c:1},
+{id:"a2",e:"✂️",n:"Auto-colheita",d:"Colhe sozinho quando está pronto",c:3,r:"a1"},
+{id:"a3",e:"🌾",n:"Auto-plantio",d:"Replanta sozinho com suas sementes",c:6,r:"a2"}];
+const GM={g1:.9,g2:.9,g3:.85},PB={p1:.15,p2:.25,p3:.4};
+function gmul(){let m=1;for(const k in GM)if(S.sk[k])m*=GM[k];return m}
+function mult(){let b=0;for(const k in PB)if(S.sk[k])b+=PB[k];return(1+.05*S.ppAll)*(1+b)}
+function ppGain(){return S.run<1500?0:Math.floor(3*Math.pow(S.run/1500,.6))}
+function reb(){const g=ppGain();return `<div class="card"><div class="i">🌟</div><div class="g"><b>Renascer · ${f(S.pp)} 🌟 para gastar</b><span class="mu">Renascimentos: ${S.rb} · bônus permanente: +${f(S.ppAll*5)}% nas vendas. Reinicia moedas, sementes e melhorias do ciclo; mantém 🌟 e a árvore.</span></div><button class="btn${g<1?" dis":""}" data-a="rb">${g<1?"Venda 1.500 ("+f(S.run)+")":"Renascer +"+g+" 🌟"}</button></div>`}
+function tree(){let h=`<h3>Árvore de habilidades · ${f(S.pp)} 🌟</h3>`;SK.forEach(s=>{if(s.b)h+=`<p style="margin:12px 0 2px"><b>${s.b}</b></p>`;const own=S.sk[s.id],lock=s.r&&!S.sk[s.r];h+=`<div class="card" style="margin-left:${(+s.id[1]-1)*14}px${lock?";opacity:.55":""}"><div class="i">${s.e}</div><div class="g"><b>${s.n}</b><span class="mu">${s.d}</span></div><button class="btn${own||lock||S.pp<s.c?" dis":""}" data-a="sk" data-v="${s.id}">${own?"✓":lock?"🔒":"🌟"+s.c}</button></div>`});return h}
+let tk=0,lastW="",so=false,AC,NB,amb;
+const WX={sol:{e:"☀️",n:"Ensolarado",d:"Crescimento normal"},chuva:{e:"🌧️",n:"Chuva",d:"Crescimento +40%"},seca:{e:"🔥",n:"Seca",d:"Crescimento −45% (irrigadores protegem)"}};
+const AVS=["🧑‍🌾","👩‍🌾","🌻","🐓","🐄","🐝","🦊","🐸","🍀","🌵","🦉","🐢"];
+function wx(){const x=Math.sin(Math.floor(Date.now()/180000)*91.7+3.3)*43758.5453,r=x-Math.floor(x);return r<.5?"sol":r<.78?"chuva":"seca"}
+function spd(i){const w=wx();let s=w==="chuva"?1.4:w==="seca"?.55:1;if(i<S.irr){if(w==="seca")s=1;s*=1.1}return s}
+function wxBar(){const i=WX[wx()],l=180-Math.floor((Date.now()/1000)%180);return `<div class="card" style="margin:4px 0 10px"><div class="i">${i.e}</div><div class="g"><b>${i.n}</b><span class="mu">${i.d} · próximo clima em ${ft(l)}</span></div></div>`}
+function sky(){const w=wx();if(w==="chuva")return '<g class="cl"><ellipse cx="30" cy="14" rx="18" ry="7" fill="#9aa8b8"/><ellipse cx="46" cy="12" rx="14" ry="8" fill="#b4c0cc"/><ellipse cx="68" cy="16" rx="16" ry="6" fill="#8d9bab"/></g>';if(w==="seca")return '<circle cx="78" cy="16" r="14" fill="#ffb300" opacity=".35"/><circle cx="78" cy="16" r="8" fill="#ffd54f"/>';return '<circle cx="80" cy="14" r="11" fill="#ffe082" opacity=".3"/><circle cx="80" cy="14" r="7" fill="#ffe082"/><g class="cl"><ellipse cx="24" cy="18" rx="10" ry="4" fill="#fff" opacity=".7"/></g>'}
+function irrCard(){const n=S.irr,mx=n>=S.plots.length,c=Math.round(80*Math.pow(1.6,n));return `<div class="card"><div class="i">💧</div><div class="g"><b>Irrigador · ${n}/${S.plots.length} canteiros</b><span class="mu">Cobre 1 canteiro: sem penalidade na seca e +10% de crescimento</span></div><button class="btn${mx?" dis":""}" data-a="irr">${mx?"Máx.":"💰"+f(c)}</button></div>`}
+function avt(a,s){a=a||"🧑‍🌾";if(a.indexOf("data:image/jpeg;base64,")===0&&/^[A-Za-z0-9+/=]+$/.test(a.slice(23)))return `<img src="${a}" alt="" style="width:${s}px;height:${s}px;border-radius:50%;object-fit:cover;vertical-align:middle">`;return `<span style="font-size:${s*.8}px;vertical-align:middle">${esc(String(a).slice(0,8))}</span>`}
+function setHTML(){const ch=(k,v,l)=>`<button class="chip${S.set[k]===v?" on":""}" data-a="set" data-v="${k}:${v}">${l}</button>`;return `<div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">⚙️ Configurações</h2><button class="chip" data-a="gear">Fechar ✕</button></div>${acctHTML()}<h3>Perfil</h3><div style="display:flex;align-items:center;gap:12px">${avt(S.av,56)}<input id="nm2" maxlength="20" value="${esc(S.name)}"></div><div class="chips">${AVS.map(a=>`<button class="chip${S.av===a?" on":""}" data-a="av" data-v="${a}">${a}</button>`).join("")}<button class="chip" data-a="photo">📷 Foto</button></div><h3>Sons</h3><label class="mu">Efeitos: <span id="lvs">${S.set.sfx}%</span></label><input type="range" id="vs" min="0" max="100" value="${S.set.sfx}" style="padding:0"><label class="mu">Clima e ambiente: <span id="lva">${S.set.amb}%</span></label><input type="range" id="va" min="0" max="100" value="${S.set.amb}" style="padding:0"><h3>Gráficos</h3><div class="tabs">${ch("gfx","baixo","Básico")}${ch("gfx","alto","Alto (animações)")}</div><h3>Tema</h3><div class="tabs">${ch("theme","auto","Auto")}${ch("theme","light","Claro")}${ch("theme","dark","Escuro")}</div></div>`}
+function applySet(){const r=document.documentElement;r.dataset.gfx=S.set.gfx;if(S.set.theme==="auto")delete r.dataset.theme;else r.dataset.theme=S.set.theme}
+function photo(fl){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=48;const m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,48,48);S.av=c.toDataURL("image/jpeg",.6);save();render()};im.src=r.result};r.readAsDataURL(fl)}
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){AC=null}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function vol(k){return(S.set[k]||0)/100}
+function tone(a,b,d,t,g,ty,k){const c=ac(),v=vol(k||"sfx");if(!c||v<=0)return;const o=c.createOscillator(),x=c.createGain(),n=c.currentTime+t;o.type=ty||"sine";o.frequency.setValueAtTime(a,n);o.frequency.exponentialRampToValueAtTime(b,n+d);x.gain.setValueAtTime(g*v,n);x.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(x);x.connect(c.destination);o.start(n);o.stop(n+d+.02)}
+function burst(fr,d,g){const c=ac(),v=vol("sfx");if(!c||v<=0)return;const s=c.createBufferSource(),f=c.createBiquadFilter(),x=c.createGain(),n=c.currentTime;s.buffer=NB;f.type="bandpass";f.frequency.value=fr;f.Q.value=1.2;x.gain.setValueAtTime(g*v,n);x.gain.exponentialRampToValueAtTime(.0001,n+d);s.connect(f);f.connect(x);x.connect(c.destination);s.start(n,Math.random());s.stop(n+d+.02)}
+function sfx(k,i){const t=performance.now();if(sfx[k]&&t-sfx[k]<70)return;sfx[k]=t;i=i||0;if(k==="plant"){tone(180,70,.2,0,.5);burst(500,.08,.3)}else if(k==="harvest"){burst(1800+i*350,.1,.55);tone(500+i*60,900+i*80,.12,0,.22,"triangle")}else if(k==="sell"){tone(1175,1175,.1,0,.25);tone(1568,1568,.18,.09,.25)}else if(k==="buy"){tone(440,660,.12,0,.3)}else if(k==="claim"){[523,659,784].forEach((q,j)=>tone(q,q,.2,j*.08,.25,"triangle"))}}
+function ambient(w){const c=ac();if(!c)return;if(amb){const o=amb;o.g.gain.setTargetAtTime(0,c.currentTime,.4);setTimeout(()=>{try{o.s.stop()}catch(e){}},2500);amb=null}const P={chuva:["bandpass",3800,.6,.5],seca:["lowpass",380,1,.45],sol:["lowpass",700,.7,.1]}[w],s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=NB;s.loop=true;fl.type=P[0];fl.frequency.value=P[1];fl.Q.value=P[2];g.gain.value=0;g.gain.setTargetAtTime(P[3]*vol("amb"),c.currentTime,.6);s.connect(fl);fl.connect(g);g.connect(c.destination);s.start();amb={s,g,k:P[3],w}}
+function critter(){const w=wx();if(vol("amb")<=0||!AC)return;if(w==="sol"&&Math.random()<.2){const b=2400+Math.random()*1200;tone(b,b*1.3,.08,0,.12,"sine","amb");tone(b*1.2,b,.08,.12,.12,"sine","amb");tone(b*1.3,b*1.1,.1,.24,.1,"sine","amb")}if(w==="seca"&&Math.random()<.12)tone(3900,4100,.6,0,.05,"sawtooth","amb");if(w==="chuva"&&Math.random()<.05)tone(60,40,1.2,0,.3,"sine","amb")}
+document.body.addEventListener("input",e=>{const t=e.target;if(t.id!=="vs"&&t.id!=="va")return;const k=t.id==="vs"?"sfx":"amb";S.set[k]=+t.value;$("#l"+t.id).textContent=t.value+"%";if(k==="amb"){ac();if(!amb||amb.w!==wx())ambient(wx());if(amb)amb.g.gain.value=amb.k*vol("amb")}});
+document.body.addEventListener("change",e=>{const t=e.target;if(t.id==="vs")sfx("harvest",2);if(t.id==="nm2")S.name=(t.value.trim()||S.name).slice(0,20);if(t.id==="ph"&&t.files[0])photo(t.files[0]);save()});
+applySet();document.documentElement.dataset.wx=wx();
+const RK=[
+{n:1000,e:"🥉",t:"Bronze",rw:{money:500,seed:["milho",15]}},
+{n:5000,e:"🥈",t:"Prata",rw:{money:3000,seed:["morango",15],pp:1}},
+{n:10000,e:"🥇",t:"Ouro",rw:{money:10000,seed:["abobora",15],pp:2}},
+{n:15000,e:"💠",t:"Platina",rw:{money:25000,seed:["abobora",30],pp:4}},
+{n:20000,e:"💎",t:"Diamante",rw:{money:60000,seed:["abobora",40],pp:7}},
+{n:30000,e:"🏆",t:"Mestre",rw:{money:150000,seed:["abobora",60],pp:12}},
+{n:50000,e:"👑",t:"Grão-Mestre",rw:{money:400000,seed:["abobora",100],pp:20}},
+{n:100000,e:"🔥",t:"Ultra Master",rw:{money:1500000,seed:["abobora",200],pp:50}}];
+function rkIdx(tp){let r=-1;RK.forEach((x,i)=>{if(tp>=x.n)r=i});return r}
+function rkE(tp){const i=rkIdx(tp||0);return i<0?"":RK[i].e}
+function rkLab(r){return[r.money?"💰"+f(r.money):"",r.seed?cr(r.seed[0]).e+"×"+r.seed[1]:"",r.pp?"🌟"+r.pp:""].filter(Boolean).join(" ")}
+function rankHTML(){const i=rkIdx(S.tp),cur=i<0?null:RK[i],nx=RK[i+1];let h=`<div class="card" style="display:block"><b style="font-size:18px">${cur?cur.e+" "+cur.t:"Sem rank ainda"}</b><div class="mu">${f(S.tp)} plantadas no total${nx?" · próximo: "+nx.e+" "+nx.t+" com "+f(nx.n):" · rank máximo!"}</div>`;if(nx){const b=cur?cur.n:0;h+=`<div class="bar" style="margin:8px 0 4px"><i style="width:${Math.min(100,100*(S.tp-b)/(nx.n-b))}%"></i></div>`}return h+RK.map((r,k)=>{const cl=S.rk.includes(k),ok=S.tp>=r.n;return `<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--bd);opacity:${ok||cl?1:.6}"><span style="font-size:22px">${r.e}</span><span style="flex:1"><b>${r.t}</b> <span class="mu">${f(r.n)}</span><br><span class="mu">${rkLab(r.rw)}</span></span><button class="btn${ok&&!cl?"":" dis"}" data-a="claimR" data-v="${k}" style="padding:6px 10px;font-size:13px">${cl?"✓":ok?"Resgatar":"🔒"}</button></div>`}).join("")+"</div>"}
+let cdoc=null,cst="off",cts=0,cdirty=false,cLast=0;
+function score(o){o=o||S;return(o.tp||0)+1000*(o.ppAll||0)+100*(o.rb||0)+500*((o.rk||[]).length)}
+async function cloudSave(force,fromLoad){if(!cdoc)return;if(!fromLoad&&cst!=="on"&&cst!=="err")return;const n=Date.now();if(!force&&(!cdirty||n-cLast<15000))return;cLast=n;cdirty=false;try{await cdoc.set({ts:n,sc:score(),json:JSON.stringify(S)});cts=n;cst="on"}catch(e){cst="err";cdirty=true}if(so)render()}
+async function cloudLoad(){try{const s=await cdoc.get(),d=s.exists?s.data():null;let c=null;if(d&&d.json){try{c=JSON.parse(d.json)}catch(e){}}if(c&&score(c)>score()){S=Object.assign(def(),c);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applySet();cst="on";cts=d.ts||0;toast("☁️ Progresso carregado da nuvem");render()}else{await cloudSave(true,true)}}catch(e){cst="err"}}
+function acctHTML(){const m={on:["☁️","Conta conectada","Seu progresso é salvo na nuvem e acompanha você em qualquer aparelho."],load:["⏳","Conectando…","Carregando seu progresso."],err:["⚠️","Não foi possível salvar na nuvem","Seu progresso continua salvo neste aparelho. Vou tentar de novo."],off:["📴","Sem login","Progresso salvo só neste aparelho. Entre na sua conta do Claude (claude.ai) e abra o jogo pelo link para salvar na nuvem."]}[cst];return `<h3>Conta e progresso</h3><div class="card"><div class="i">${m[0]}</div><div class="g"><b>${m[1]}</b><span class="mu">${m[2]}${cts&&cst==="on"?" Último salvamento: "+new Date(cts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".":""}</span></div></div>${cdoc?`<div class="row"><button class="btn" data-a="csave">Salvar agora</button></div>`:""}`}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)cloudSave(true)});
+const V={
+horta(){
+const have=CROPS.filter(c=>(S.seeds[c.id]||0)>0);
+if(have.length&&!have.find(c=>c.id===S.sel))S.sel=have[0].id;
+let h="<h2>Sua horta</h2>"+wxBar();
+h+=have.length?'<div class="chips">'+have.map(c=>`<button class="chip${c.id===S.sel?" on":""}" data-a="sel" data-v="${c.id}">${c.e} ${S.seeds[c.id]}</button>`).join("")+"</div>":'<p class="mu">Sem sementes! Compre no 🛒 Mercado.</p>';
+h+='<div class="row"><button class="btn" data-a="plantall">Plantar nos vazios</button>'+(S.up.colh?'<button class="btn" data-a="harvall">🚜 Colher tudo</button>':'<button class="btn dis" data-a="go" data-v="loja">🚜 Colher tudo 🔒</button>')+"</div>";
+h+='<div class="grid">'+S.plots.map((p,i)=>{
+if(!p)return `<button class="plot" id="p${i}" data-a="plot" data-v="${i}">${plantSVG(null,0,0)}<div class="lbl">${i<S.irr?"💧 ":""}Toque para plantar</div></button>`;
+const c=cr(p.c),t=tm(p);
+if(!t.left)return `<button class="plot rd" id="p${i}" data-r="1" data-a="plot" data-v="${i}">${plantSVG(c,100,1)}<div class="lbl">${i<S.irr?"💧 ":""}${c.n} · Colher!</div></button>`;
+return `<button class="plot" id="p${i}" data-s="${stg(t.pct)}" data-a="plot" data-v="${i}">${plantSVG(c,t.pct,0)}<div class="lbl">${i<S.irr?"💧 ":""}${c.n}</div><div class="bar"><i style="width:${t.pct}%"></i></div><div class="tm">${ft(t.left)}</div></button>`}).join("")+"</div>";
+const n=S.plots.length;
+if(n<12)h+=`<div class="row"><button class="btn" data-a="newplot">＋ Novo canteiro · 💰${f(60*Math.pow(2,n-4))}</button></div>`;
+return h},
+mercado(){
+mkSlot=Math.floor(Date.now()/60000);
+let h=`<h2>Mercado</h2><p class="mu">Preços mudam a cada minuto e são iguais para todos os jogadores.</p><h3>Vender colheita</h3>`;
+h+=CROPS.map(c=>{const p=price(c),o=price(c,1),n=S.inv[c.id]||0;return `<div class="card"><div class="i">${c.e}</div><div class="g"><b>${c.n} · ${n} no estoque</b><span class="mu">💰${f(p*mult())} cada <span class="${p>=o?"up":"dn"}">${p>=o?"▲":"▼"}</span></span></div><button class="btn${n?"":" dis"}" data-a="sell" data-v="${c.id}">Vender tudo</button></div>`}).join("");
+h+="<h3>Comprar sementes</h3>"+CROPS.map(c=>`<div class="card"><div class="i">${c.e}</div><div class="g"><b>${c.n} · ${S.seeds[c.id]||0}</b><span class="mu">💰${f(c.cost)} · cresce em ${ft(Math.round(ctime(c)))}</span></div><button class="btn" data-a="buy" data-v="${c.id}:1">+1</button><button class="btn" data-a="buy" data-v="${c.id}:5">+5</button></div>`).join("");
+return h},
+loja(){
+let h="<h2>Evolução</h2>"+reb()+"<h3>Melhorias do ciclo</h3>";
+h+=UP.map(u=>{const l=S.up[u.id],mx=l>=u.max;return `<div class="card"><div class="i">${u.e}</div><div class="g"><b>${u.n} · nível ${l}/${u.max}</b><span class="mu">${u.d}</span></div><button class="btn${mx?" dis":""}" data-a="up" data-v="${u.id}">${mx?"Máx.":"💰"+f(u.cost(l))}</button></div>`}).join("");h+=irrCard();h+=tree();
+return h},
+missoes(){
+let h="<h2>Missões do dia</h2><p class=\"mu\">Renovam todo dia.</p>";
+h+=MS.map(m=>{const p=Math.min(S.day.p[m.k],m.goal),cl=S.day.c.includes(m.id),ok=mDone(m);return `<div class="card"><div class="g"><b>${m.t}</b><div class="bar"><i style="width:${100*p/m.goal}%"></i></div><span class="mu">${f(p)}/${f(m.goal)} · prêmio ${rwLab(m.rw)}</span></div><button class="btn${ok&&!cl?"":" dis"}" data-a="claimM" data-v="${m.id}">${cl?"✓":"Resgatar"}</button></div>`}).join("");
+return h},
+passe(){
+const d=passDay();
+let h=`<h2>Passe diário</h2><p class="mu">Dia ${d} de 30. Entre todo dia e resgate sua recompensa; dias perdidos continuam disponíveis.</p><div class="pass">`;
+for(let i=1;i<=30;i++){const cl=S.pass.c.includes(i),av=i<=d&&!cl;h+=`<button class="day${cl?" ok":""}${av?" av":""}" ${av?`data-a="claimP" data-v="${i}"`:""}><b>Dia ${i}</b>${cl?"✓":i>d?"🔒":rwLab(pr(i))}</button>`}
+return h+"</div>"},
+placar(){
+const me={id:"__me",name:S.name,av:S.av,tp:S.tp,planted:S.st.wkP,earned:S.st.wkE},k=bt==="p"?"planted":"earned";
+const list=rows.filter(r=>r.id!==uid).concat([me]).sort((a,b)=>(b[k]||0)-(a[k]||0));
+const rank=list.indexOf(me)+1,dl=7-((new Date().getDay()+6)%7);
+let h=rankHTML()+`<h2>Placar da semana</h2><p class="mu">Reinicia em ${dl} dia${dl>1?"s":""} (segunda-feira). Você está em #${rank}.${col?"":" Placar online indisponível aqui: só você aparece."}</p>`;
+h+=`<div class="tabs"><button class="chip${bt==="p"?" on":""}" data-a="bt" data-v="p">🌱 Mais plantou</button><button class="chip${bt==="e"?" on":""}" data-a="bt" data-v="e">💰 Mais dinheiro</button></div><div style="margin-top:8px">`;
+h+=list.slice(0,20).map((r,i)=>`<div class="lb${r===me?" me":""}"><span>${i<3?["🥇","🥈","🥉"][i]:"#"+(i+1)}</span><span class="n">${avt(r.av,22)} ${rkE(r.tp)} ${esc(r.name||"Jogador")}</span><span>${f(r[k]||0)}</span></div>`).join("");
+h+=`</div><p class="mu">Dinheiro = moedas ganhas vendendo na semana.</p><h3>Seu apelido</h3><input id="nm" maxlength="20" value="${esc(S.name)}">`;
+return h}};
+function render(){
+$("#top").innerHTML=`<div class="m">💰 <b>${f(S.money)}</b></div><div class="w">${WX[wx()].e} 🌟 ${f(S.pp)}</div><button class="chip" data-a="gear" style="padding:4px 10px">${avt(S.av,22)} ⚙️</button>`;
+$("#main").innerHTML=V[tab]();$("#set").innerHTML=so?setHTML():"";$("#set").style.display=so?"block":"none";
+$("#nav").innerHTML=T.map(t=>`<button class="${t[0]===tab?"on":""}" data-a="tab" data-v="${t[0]}"><span>${t[1]}${dot(t[0])?"<u></u>":""}</span>${t[2]}</button>`).join("")}
+const A={
+tab(v){tab=v},go(v){tab=v},gear(){so=!so},csave(){cloudSave(true)},claimR(v){const k=+v,r=RK[k];if(S.tp<r.n||S.rk.includes(k))return;S.rk.push(k);giveRw(r.rw);toast("Rank "+r.t+": "+rkLab(r.rw));sfx("claim")},av(v){S.av=v},photo(){$("#ph").click()},set(v){const[k,x]=v.split(":");S.set[k]=x;applySet()},
+irr(){const n=S.irr,c=Math.round(80*Math.pow(1.6,n));if(n>=S.plots.length)return;if(S.money<c)return toast("Moedas insuficientes");S.money-=c;S.irr++;sfx("buy")},
+rb(){const g=ppGain();if(g<1)return toast("Venda 1.500 moedas para poder renascer");if(!arm){arm=true;return toast("Toque de novo para confirmar o renascimento")}arm=false;S.pp+=g;S.ppAll+=g;S.rb++;S.money=40;S.seeds={alface:4};S.inv={};S.plots=Array(S.sk.a1?6:4).fill(null);S.up={adubo:0,rend:0,colh:0};S.irr=0;S.run=0;S.sel="alface";toast("Renasceu! +"+g+" 🌟")},
+sk(v){const s=SK.find(x=>x.id===v);if(S.sk[v]||(s.r&&!S.sk[s.r]))return;if(S.pp<s.c)return toast("🌟 insuficientes");S.pp-=s.c;S.sk[v]=1;if(v==="a1")for(let i=0;i<2&&S.plots.length<12;i++)S.plots.push(null);toast(s.n+" desbloqueado!")},sel(v){S.sel=v},bt(v){bt=v},
+plot(v){const i=+v,p=S.plots[i];if(!p){if(plant(i))toast("Plantado!")}else if(ready(p)){const u=harvest(i);toast("Colheu "+u+" "+cr(p.c).e)}},
+plantall(){let n=0;S.plots.forEach((p,i)=>{if(!p&&plant(i))n++});if(!n)toast("Nada para plantar")},
+harvall(){let n=0;S.plots.forEach((p,i)=>{if(p&&ready(p))n+=harvest(i)});toast(n?"Colheu "+n+" plantas":"Nada pronto ainda")},
+newplot(){const c=60*Math.pow(2,S.plots.length-4);if(S.money<c)return toast("Moedas insuficientes");S.money-=c;S.plots.push(null)},
+sell(v){sell(v,9999)},
+buy(v){const[id,n]=v.split(":"),c=cr(id),q=+n,tot=c.cost*q;if(S.money<tot)return toast("Moedas insuficientes");S.money-=tot;S.seeds[id]=(S.seeds[id]||0)+q;sfx("buy")},
+up(v){const u=UP.find(x=>x.id===v),l=S.up[v];if(l>=u.max)return;const c=u.cost(l);if(S.money<c)return toast("Moedas insuficientes");S.money-=c;S.up[v]++;toast(u.n+" melhorado!")},
+claimM(v){const m=MS.find(x=>x.id===v);if(!mDone(m)||S.day.c.includes(v))return;S.day.c.push(v);giveRw(m.rw);toast("Prêmio: "+rwLab(m.rw));sfx("claim")},
+claimP(v){const i=+v;if(i>passDay()||S.pass.c.includes(i))return;S.pass.c.push(i);giveRw(pr(i));toast("Dia "+i+": "+rwLab(pr(i)));sfx("claim")}};
+document.body.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(ac()&&!amb)ambient(wx());if(b.dataset.a!=="rb")arm=false;(A[b.dataset.a]||(()=>{}))(b.dataset.v);save();render()});
+document.body.addEventListener("change",e=>{if(e.target.id==="nm"){S.name=(e.target.value.trim()||S.name).slice(0,20);save();render()}});
+function sync(force){if(!col||!uid)return;const n=Date.now();if(!force&&(!dirty||n-sync.l<10000))return;sync.l=n;dirty=false;col.doc(uid).set({name:S.name.slice(0,20),week:S.st.wk,planted:S.st.wkP,earned:S.st.wkE,av:String(S.av).slice(0,9000),tp:S.tp,t:n}).catch(()=>{})}
+sync.l=0;
+function subscribe(){if(!col)return;if(unsub)try{unsub()}catch(e){}unsub=col.where("week","==",weekId()).limit(100).onSnapshot(s=>{rows=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(tab==="placar"&&document.activeElement.id!=="nm")render()},()=>{})}
+(async()=>{try{if(!window.claude)return;const[db,us]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!us)return;uid=await us.id();col=db.collection("board");cdoc=db.collection("data/users/"+uid).doc("save");cst="load";await cloudLoad();subscribe();sync(true)}catch(e){}})();
+setInterval(()=>{
+if(S.day.d!==today()){S.day={d:today(),p:{plant:0,harv:0,earn:0},c:[]};save();render()}
+{const n=Date.now();S.plots.forEach((p,i)=>{if(!p)return;const t=tm(p);if(p.prog<1)p.prog=Math.min(1,p.prog+(n-p.last)/t.tot*spd(i));p.last=n})}
+if(++tk%10===0)save();
+{const w=wx();if(w!==lastW){lastW=w;document.documentElement.dataset.wx=w;render();if(AC&&AC.state==="running")ambient(w)}critter()}
+if(S.sk.a2||S.sk.a3){let ch=false;S.plots.forEach((p,i)=>{if(p&&S.sk.a2&&ready(p)){harvest(i);ch=true}if(!S.plots[i]&&S.sk.a3){const c=CROPS.find(c=>c.id===S.sel&&S.seeds[c.id]>0)||CROPS.find(c=>S.seeds[c.id]>0);if(c){S.sel=c.id;plant(i);ch=true}}});if(ch){save();render()}}
+if(S.st.wk!==weekId()){S.st.wk=weekId();S.st.wkP=0;S.st.wkE=0;rows=[];subscribe();save();render()}
+if(tab==="horta"){let re=false;S.plots.forEach((p,i)=>{const el=$("#p"+i);if(!p||!el)return;const rd=ready(p);if(rd!==(el.dataset.r==="1")){re=true;return}if(!rd){const t=tm(p),g=stg(t.pct);el.querySelector("i").style.width=t.pct+"%";el.querySelector(".tm").textContent=ft(t.left);if(+el.dataset.s!==g){el.dataset.s=g;el.querySelector("svg").outerHTML=plantSVG(cr(p.c),t.pct,0)}}});if(re)render()}
+if(tab==="mercado"&&Math.floor(Date.now()/60000)!==mkSlot)render();
+sync();cloudSave()},1000);
+render();
+</script></body></html>
